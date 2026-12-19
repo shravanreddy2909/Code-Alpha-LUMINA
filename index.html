@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030303">
+  <meta name="description" content="Translate text between languages with Lumina.">
+  <title>Lumina | AI Translation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="intro-overlay" id="intro-overlay" aria-hidden="true"><canvas id="particle-canvas"></canvas><div class="intro-lockup"><span class="intro-orbit" aria-hidden="true">✦</span><span class="intro-wordmark">lumina</span><span class="intro-caption">WORDS FIND THEIR WAY</span></div></div>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" id="sidebar" aria-label="Translation history">
+      <a class="brand" href="#main" aria-label="Lumina home"><span class="brand-mark" aria-hidden="true">文</span><span>Lumina</span></a>
+      <div class="history-heading"><h2>Recent history</h2><button class="icon-button" id="clear-history" type="button" aria-label="Clear translation history" title="Clear history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div>
+      <ol class="history-list" id="history-list" aria-live="polite"></ol>
+      <button class="upgrade-button" id="upgrade-button" type="button"><span>Upgrade to Pro</span><span aria-hidden="true">✦</span></button>
+    </aside>
+
+    <main class="main-content" id="main">
+      <header class="mobile-header"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">文</span><span>Lumina</span></a><button class="icon-button menu-button" id="menu-button" type="button" aria-label="Toggle translation history" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header>
+      <section class="account-bar" aria-label="Your account"><div class="account-identity"><span class="account-username" id="account-username"></span><span class="account-email" id="account-email"></span><span class="account-id-label">YOUR UNIQUE ID</span><code id="account-id"></code></div><button class="sign-out-button" id="sign-out" type="button">Sign out <span aria-hidden="true">↗</span></button></section>
+      <section class="hero" aria-labelledby="hero-title"><p class="eyebrow">WORDS WITHOUT BORDERS</p><h1 id="hero-title">Bridge the Gap</h1><p>Translate with clarity, context, and a little more human understanding.</p></section>
+
+      <section class="translator" aria-label="Text translator">
+        <article class="translation-card source-card">
+          <div class="card-toolbar">
+            <div class="language-controls"><label class="sr-only" for="source-language">Source language</label><select id="source-language"></select><span class="divider" aria-hidden="true"></span><button class="text-button" id="detect-language" type="button">Detect language</button></div>
+            <button class="icon-button" id="speak-source" type="button" aria-label="Listen to source text" title="Listen to source text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button>
+          </div>
+          <div class="text-area-wrap"><label class="sr-only" for="source-text">Text to translate</label><textarea id="source-text" maxlength="20000" placeholder="Enter text to translate or import a document..." spellcheck="true"></textarea><div class="source-bottom"><span id="char-count">0 / 20,000</span><span class="source-actions"><button class="text-button" id="import-document" type="button">Import document</button><input id="document-file" type="file" accept=".txt,.md,.docx,.pdf,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" hidden><button class="text-button" id="clear-input" type="button">Clear text</button></span></div></div>
+        </article>
+
+        <button class="swap-button" id="swap-languages" type="button" aria-label="Swap source and target languages" title="Swap languages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4M4 7h16M8 21l-4-4 4-4m12 4H4"/></svg></button>
+
+        <article class="translation-card target-card">
+          <div class="card-toolbar">
+            <div class="language-controls"><label class="sr-only" for="target-language">Target language</label><select id="target-language"></select></div>
+            <div class="result-actions"><button class="icon-button" id="speak-result" type="button" aria-label="Listen to translation" title="Listen to translation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg></button><button class="icon-button" id="copy-result" type="button" aria-label="Copy translation" title="Copy translation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button class="icon-button" id="share-result" type="button" aria-label="Share translation" title="Share translation"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 9 6.6 4.4"/></svg></button></div>
+          </div>
+          <div class="result-wrap"><p id="translated-text" class="translated-text" aria-live="polite" aria-atomic="true">Your translation will appear here.</p><span class="status-label" id="translation-status">Ready to translate</span></div>
+        </article>
+      </section>
+
+      <div class="action-row"><p class="provider-note">Powered by Gemini</p><button id="translate-button" class="translate-button" type="button"><span id="translate-label">Translate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      <footer class="mode-bar" aria-label="Translation mode"><button class="mode-button active" type="button" aria-pressed="true" data-mode="Text">Text</button><button class="mode-button" type="button" aria-pressed="false" data-mode="Document">Document</button><button class="mode-button" type="button" aria-pressed="false" data-mode="Image">Image</button></footer>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+</body>
+</html>

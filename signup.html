@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030303"><meta name="description" content="Create a private Lumina translation account.">
+  <title>Create account | Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1"></script>
+  <script src="supabase-config.js"></script><script src="auth-page.js" defer></script>
+</head>
+<body class="auth-page" data-auth-page="signup">
+  <main class="auth-layout">
+    <section class="auth-story"><a class="brand auth-brand" href="signup.html"><span class="brand-mark" aria-hidden="true">文</span><span>Lumina</span></a><div class="auth-story-copy"><p class="eyebrow">YOUR WORDS, YOUR SPACE</p><h1>Make room<br>for every voice.</h1><p>Create your private translation space and keep your words and history together.</p><div class="auth-trust"><span aria-hidden="true">✦</span> A unique account <i></i> Your history stays yours</div></div></section>
+    <section class="auth-panel" aria-labelledby="auth-heading"><form class="auth-card" id="auth-form"><p class="auth-card-kicker">START YOUR LUMINA ACCOUNT</p><h2 id="auth-heading">Create your account</h2><p class="auth-subheading">Your private translation space starts here.</p>
+      <label class="auth-label" for="auth-username">Username</label><input id="auth-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" title="Use 3–24 letters, numbers, or underscores." required placeholder="Choose a username">
+      <label class="auth-label" for="auth-email">Email address</label><input id="auth-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label class="auth-label" for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+      <button class="auth-submit" id="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button><p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+      <p class="auth-switch-copy">Already have an account? <a class="auth-switch" href="login.html">Sign in</a></p><p class="auth-footnote">No email verification step. Your account ID is created securely by Supabase.</p>
+    </form></section>
+  </main>
+</body>
+</html>
