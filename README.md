@@ -1,6 +1,6 @@
 # Lumina Translation App
 
-Lumina is a simple translation app made with HTML, CSS, and JavaScript. It uses Gemini through a Supabase Edge Function.
+Lumina is a simple translation app made with HTML, CSS, and JavaScript. It uses Gemini through a Supabase Edge Functions.
 
 ## Main features
 
